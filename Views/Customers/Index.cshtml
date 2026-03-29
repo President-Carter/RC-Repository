@@ -1,0 +1,57 @@
+﻿@model IEnumerable<EventEasePlanner.Models.Customer>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="text-center mb-5"> List of Customers</h2>
+
+<div class="row mb-5">
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="Customers" asp-action="Create">New Customers</a>
+    </div>
+    <div class="col">
+    </div>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerPhone)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerPhone)
+            </td>
+            <td>
+                <a class="btn btn-primary btn-sm" asp-controller="Customers" asp-action="Edit" asp-route-id="@item.CustomerId">Edit</a> |
+                <a class="btn btn-secondary btn-sm" asp-controller="Customers"  asp-action="Details" asp-route-id="@item.CustomerId">Details</a> |
+                <a class="btn btn-danger btn-sm" asp-controller="Customers"  asp-action="Delete" asp-route-id="@item.CustomerId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

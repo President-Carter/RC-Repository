@@ -1,0 +1,63 @@
+﻿@model IEnumerable<EventEasePlanner.Models.Event>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="text-center mb-5"> List of Events</h2>
+
+<div class="row mb-5">
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="Events" asp-action="Create">New Events</a>
+    </div>
+    <div class="col">
+    </div>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EventId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Venue)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Venue.VenueId)
+            </td>
+            <td>
+                <a class="btn btn-primary btn-sm" asp-controller="Events" asp-action="Edit" asp-route-id="@item.EventId">Edit</a> |
+                <a class="btn btn-secondary btn-sm" asp-controller="Events"  asp-action="Details" asp-route-id="@item.EventId">Details</a> |
+                <a class="btn btn-danger btn-sm" asp-controller="Events"  asp-action="Delete" asp-route-id="@item.EventId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

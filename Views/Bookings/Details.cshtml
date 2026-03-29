@@ -1,0 +1,79 @@
+﻿@model EventEasePlanner.Models.Bookings
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Bookings</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.BookingId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.BookingId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.BookingDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BookingDate)
+        </dd>
+    </dl>
+</div>
+<div>
+    <h4>Customer</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Customer Id</dt>
+        <dd class="col-sm-10">@Model.Customer?.CustomerId</dd>
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.Customer?.CustomerName</dd>
+        <dt class="col-sm-2">Phone No.</dt>
+        <dd class="col-sm-10">@Model.Customer?.CustomerPhone</dd>
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.Customer?.CustomerEmail</dd>
+    </dl>
+</div>
+<div>
+    <h4>Event</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Event Id</dt>
+        <dd class="col-sm-10">@Model.Event?.EventId</dd>
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.Event?.EventName</dd>
+        <dt class="col-sm-2">Description</dt>
+        <dd class="col-sm-10">@Model.Event?.Description</dd>
+        <dt class="col-sm-2">Event Date</dt>
+        <dd class="col-sm-10">@Model.Event?.EventDate.ToString("yyyy-MM-dd HH:mm")</dd>
+    </dl>
+</div>
+<div>
+    <h4>Venue</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Venue Id</dt>
+        <dd class="col-sm-10">@Model.Venue?.VenueId</dd>
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.Venue?.VenueName</dd>
+        <dt class="col-sm-2">Location</dt>
+        <dd class="col-sm-10">@Model.Venue?.Location</dd>
+        <dt class="col-sm-2">Capacity</dt>
+        <dd class="col-sm-10">@Model.Venue?.Capacity</dd>
+        <dt class="col-sm-2">Venue Image</dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(@Model.Venue?.ImagePath))
+            {
+                <img src="@Url.Content(@Model.Venue?.ImagePath)" alt="Venue Image" style="max-width:500px;" />
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.BookingId">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

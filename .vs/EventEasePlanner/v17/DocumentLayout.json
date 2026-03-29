@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HP\\Documents\\Microsoft VS\\EventEasePlanner\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{014BEFEF-99EC-43CE-ABB4-3484DD00257E}|EventEasePlanner.csproj|c:\\users\\hp\\documents\\microsoft vs\\eventeaseplanner\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{014BEFEF-99EC-43CE-ABB4-3484DD00257E}|EventEasePlanner.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{014BEFEF-99EC-43CE-ABB4-3484DD00257E}|EventEasePlanner.csproj|c:\\users\\hp\\documents\\microsoft vs\\eventeaseplanner\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{014BEFEF-99EC-43CE-ABB4-3484DD00257E}|EventEasePlanner.csproj|solutionrelative:migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{014BEFEF-99EC-43CE-ABB4-3484DD00257E}|EventEasePlanner.csproj|c:\\users\\hp\\documents\\microsoft vs\\eventeaseplanner\\migrations\\20260328161135_finalmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{014BEFEF-99EC-43CE-ABB4-3484DD00257E}|EventEasePlanner.csproj|solutionrelative:migrations\\20260328161135_finalmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Microsoft VS\\EventEasePlanner\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Microsoft VS\\EventEasePlanner\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-28T21:44:35.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ApplicationDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Microsoft VS\\EventEasePlanner\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Microsoft VS\\EventEasePlanner\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-28T21:43:21.853Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "20260328161135_FinalMigration.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Documents\\Microsoft VS\\EventEasePlanner\\Migrations\\20260328161135_FinalMigration.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260328161135_FinalMigration.cs",
+              "ToolTip": "C:\\Users\\HP\\Documents\\Microsoft VS\\EventEasePlanner\\Migrations\\20260328161135_FinalMigration.cs",
+              "RelativeToolTip": "Migrations\\20260328161135_FinalMigration.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-28T21:42:18.544Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
