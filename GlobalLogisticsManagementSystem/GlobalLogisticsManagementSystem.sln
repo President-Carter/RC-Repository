@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37301.10
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlobalLogisticsManagementSystem", "GlobalLogisticsManagementSystem.csproj", "{D650E493-37C7-4CC7-B16F-9D7110B15EAD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlobalLogisticsManagementSystem.QC", "..\GlobalLogisticsManagementSystem.QC\GlobalLogisticsManagementSystem.QC.csproj", "{E8DFF02B-02B9-4184-94DF-ED7165DDED01}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D650E493-37C7-4CC7-B16F-9D7110B15EAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D650E493-37C7-4CC7-B16F-9D7110B15EAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D650E493-37C7-4CC7-B16F-9D7110B15EAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D650E493-37C7-4CC7-B16F-9D7110B15EAD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8DFF02B-02B9-4184-94DF-ED7165DDED01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8DFF02B-02B9-4184-94DF-ED7165DDED01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8DFF02B-02B9-4184-94DF-ED7165DDED01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8DFF02B-02B9-4184-94DF-ED7165DDED01}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C7AD0B41-9440-4640-AFC6-C223191305BC}
+	EndGlobalSection
+EndGlobal

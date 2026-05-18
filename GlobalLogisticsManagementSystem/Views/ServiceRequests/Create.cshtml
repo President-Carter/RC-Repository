@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Process Logistics Service Request";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Logistics Request Allocation</h2>
+    <h4>Contract Source Reference Identity: #@ViewBag.ContractId</h4>
+    <hr />
+
+    <div class="card p-4 shadow-sm">
+        <form asp-action="Create" method="post">
+            <input type="hidden" name="contractId" value="@ViewBag.ContractId" />
+            <input type="hidden" name="liveRate" id="ExchangeRateToken" value="@ViewBag.LiveRate" />
+
+            <div class="alert alert-info py-2">
+                <strong>Live Banking Market Feed:</strong> 1 USD = <span id="RateDisplay">@ViewBag.LiveRate</span> ZAR
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Service Execution Scope Description</label>
+                <textarea name="description" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Calculated Base Amount (USD)</label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="number" step="0.01" name="costInUsd" id="UsdInputField" class="form-control" placeholder="0.00" required />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">System Consolidated Target Valuation (ZAR Reporting)</label>
+                <div class="input-group">
+                    <span class="input-group-text">R</span>
+                    <input type="text" id="ZarDisplayField" class="form-control bg-light" readonly value="0.00" />
+                </div>
+                <small class="text-muted">Calculated automatically on user input utilizing dynamic live banking data.</small>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-controller="Contracts" asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-success">Commit Service Registration</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        document.getElementById('UsdInputField').addEventListener('input', function () {
+            var rawAmountUsd = parseFloat(this.value);
+            var activeExchangeRate = parseFloat(document.getElementById('ExchangeRateToken').value);
+
+            if (!isNaN(rawAmountUsd) && rawAmountUsd >= 0) {
+                var computedZarValue = (rawAmountUsd * activeExchangeRate).toFixed(2);
+                document.getElementById('ZarDisplayField').value = computedZarValue;
+            } else {
+                document.getElementById('ZarDisplayField').value = "0.00";
+            }
+        });
+    </script>
+}
