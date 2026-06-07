@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Payment_Portal/payment_portal.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
