@@ -1,0 +1,166 @@
+@model IEnumerable<EventEaseTest.Models.Booking>
+
+@{
+    ViewData["Title"] = "Consolidated Bookings Dashboard";
+    // Declaring this variable safely inside the top master code block stops the RZ1010 syntax crash
+    var conflictedIds = ViewBag.ConflictedVenueIds as List<int> ?? new List<int>();
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-primary"><i class="bi bi-calendar-event"></i> EventEase Bookings Management</h1>
+        <a asp-action="Create" class="btn btn-success btn-lg shadow-sm">
+            <i class="bi bi-plus-circle"></i> Create New Booking Request
+        </a>
+    </div>
+
+    <!-- Multi-Criteria Search & Advanced Filtering Control Panel -->
+    <div class="card border-primary shadow-sm mb-4">
+        <div class="card-header bg-primary text-white font-weight-bold">
+            <i class="bi bi-filter-square"></i> Search & Filtering Controls
+        </div>
+        <div class="card-body bg-light">
+            <form asp-action="Index" method="get" class="row g-3">
+
+                <div class="col-md-2">
+                    <label class="form-label font-weight-bold">Booking ID</label>
+                    <input type="number" name="bookingIdSearch" value="@Context.Request.Query["bookingIdSearch"]" class="form-control" placeholder="Ex: 1042" />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label font-weight-bold">Event Name Keyword</label>
+                    <input type="text" name="eventNameSearch" value="@Context.Request.Query["eventNameSearch"]" class="form-control" placeholder="Search event titles..." />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label font-weight-bold">Event Category</label>
+                    <select name="eventTypeId" asp-items="ViewBag.EventTypes" class="form-select">
+                        <option value="">-- All Categories --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label font-weight-bold">Target Venue Assigned</label>
+                    <select name="venueId" asp-items="ViewBag.Venues" class="form-select">
+                        <option value="">-- All Venues --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label font-weight-bold">Start Date From</label>
+                    <input type="date" name="startDate" value="@Context.Request.Query["startDate"]" class="form-control" />
+                </div>
+
+                <div class="col-md-2 offset-md-6">
+                    <label class="form-label font-weight-bold">End Date To</label>
+                    <input type="date" name="endDate" value="@Context.Request.Query["endDate"]" class="form-control" />
+                </div>
+
+                <!-- Venue Availability Filter Switch Node -->
+                <div class="col-md-2 d-flex align-items-center pt-4">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input border-secondary" type="checkbox" name="availableOnly" id="availableOnlySwitch" value="true" @(ViewBag.AvailableOnly ? "checked" : "") />
+                        <label class="form-check-label fw-bold text-success" for="availableOnlySwitch">
+                            <i class="bi bi-shield-check"></i> Available Only
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submission Controls -->
+                <div class="col-md-2 d-flex align-items-end justify-content-between">
+                    <button type="submit" class="btn btn-primary w-100 me-2">
+                        <i class="bi bi-search"></i> Apply Filters
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary w-100">
+                        Clear All
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert / Validation Display System -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Consolidated Data Grid Matrix View -->
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark text-uppercase small font-weight-bold">
+                    <tr>
+                        <th style="width: 100px;">ID</th>
+                        <th>Booking Date</th>
+                        <th>Customer Details</th>
+                        <th>Assigned Venue</th>
+                        <th>Event Details</th>
+                        <th>Event Type</th>
+                        <th class="text-center" style="width: 220px;">Management Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-5 fs-5">
+                                <i class="bi bi-folder-x fs-1 d-block mb-2"></i> No active bookings found matching the current filtering criteria.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            bool isConflicted = conflictedIds.Contains(item.VenueId);
+
+                            <tr class="@(isConflicted ? "table-light border-start border-danger border-4" : "")">
+                                <td class="fw-bold text-secondary">#@item.BookingId</td>
+                                <td class="fw-bold"><i class="bi bi-calendar3 text-primary"></i> @item.BookingDate.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <div class="fw-bold text-dark">@item.Customer?.CustomerName</div>
+                                    <small class="text-muted d-block"><i class="bi bi-envelope"></i> @item.Customer?.CustomerEmail</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info text-dark font-monospace mb-1">@item.Venue?.VenueName</span>
+                                    @if (isConflicted)
+                                    {
+                                        <span class="badge bg-danger d-block w-70 text-start"><i class="bi bi-exclamation-triangle"></i> Reserved Today</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success d-block w-70 text-start"><i class="bi bi-check-circle"></i> Spot Clear</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-truncate" style="max-width: 200px;">@item.Event?.EventName</div>
+                                    <small class="text-muted d-block">Master: @item.Event?.EventDate.ToString("yyyy-MM-dd")</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">@item.Event?.EventType?.Name</span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a asp-action="Edit" asp-route-id="@item.BookingId" class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-pencil-square"></i> Modify
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.BookingId" method="post" onsubmit="return confirm('Are you sure you want to permanently delete this system booking reservation?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-trash3"></i> Cancel
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

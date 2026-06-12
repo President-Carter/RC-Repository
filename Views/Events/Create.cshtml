@@ -1,0 +1,99 @@
+@model EventEaseTest.Models.Event
+
+@{
+    ViewData["Title"] = "Pre-Load Event Entry";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <div class="mb-3">
+                <a asp-action="Index" class="text-decoration-none text-secondary small">
+                    <i class="bi bi-arrow-left-short"></i> Return to Events Pipeline
+                </a>
+            </div>
+
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 text-center text-uppercase font-monospace tracking-wide">
+                        <i class="bi bi-calendar-plus text-warning"></i> Pre-Load Event File
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted text-center mb-4 small">
+                        Specialists can pre-load upcoming events here. Venues can remain unassigned until space unlocks.
+                    </p>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3 fw-bold"></div>
+
+
+                        <div class="mb-3">
+                            <label asp-for="EventName" class="form-label fw-bold text-secondary small"></label>
+                            <input asp-for="EventName" class="form-control border-2" placeholder="e.g. Annual Tech Symposium 2026" />
+                            <span asp-validation-for="EventName" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <!-- Target Timeline Allocation -->
+                            <div class="col-md-6">
+                                <label asp-for="EventDate" class="form-label fw-bold text-secondary small"></label>
+                                <input asp-for="EventDate" type="datetime-local" class="form-control border-2" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                                <span asp-validation-for="EventDate" class="text-danger small fw-semibold"></span>
+                            </div>
+
+                            <!-- Lookup Category Type Picker -->
+                            <div class="col-md-6">
+                                <label asp-for="EventTypeId" class="form-label fw-bold text-secondary small"></label>
+                                <select asp-for="EventTypeId" class="form-select border-2" asp-items="@((SelectList)ViewData["EventTypeId"]!)">
+                                    <option value="">-- Choose Category --</option>
+                                </select>
+                                <span asp-validation-for="EventTypeId" class="text-danger small fw-semibold"></span>
+                            </div>
+                        </div>
+
+                        <!-- OPTIONAL: Infrastructure Allocations Node -->
+                        <div class="mb-3">
+                            <label asp-for="VenueId" class="form-label fw-bold text-secondary small"></label>
+                            <select asp-for="VenueId" class="form-select border-2 bg-light-subtle" asp-items="@((SelectList)ViewData["VenueId"]!)">
+                                <option value="">-- Keep Unassigned (Hold in Pipeline Waiting List) --</option>
+                            </select>
+                            <div class="form-text text-muted extra-small">
+                                It is entirely possible to clear this setting and specify space assignments later.
+                            </div>
+                            <span asp-validation-for="VenueId" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Textual Metadata Log Box -->
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-bold text-secondary small"></label>
+                            <textarea asp-for="Description" rows="4" class="form-control border-2" placeholder="Enter administrative scope records, attendee counts, catering specifications, etc..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Action Execution Nodes -->
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a asp-action="Index" class="btn btn-light w-100 border">Cancel Profile</a>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" class="btn btn-primary w-100 shadow-sm fw-bold">
+                                    <i class="bi bi-cloud-check-fill"></i> Save to Ecosystem
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

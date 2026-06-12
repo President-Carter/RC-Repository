@@ -1,0 +1,85 @@
+@model EventEaseTest.Models.Customer
+
+@{
+    ViewData["Title"] = "Modify Customer Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="mb-3">
+                <a asp-action="Index" class="text-decoration-none text-secondary small">
+                    <i class="bi bi-chevron-left"></i> Return to Roster Directory
+                </a>
+            </div>
+
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0 text-center text-uppercase font-monospace tracking-wide">
+                        <i class="bi bi-pencil-square text-warning"></i> Modify Client Profile
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+
+                    <form asp-action="Edit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3 fw-bold"></div>
+
+
+                        <input type="hidden" asp-for="CustomerId" />
+
+                        <!-- Customer Full Name -->
+                        <div class="mb-3">
+                            <label asp-for="CustomerName" class="form-label fw-bold text-secondary small"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                <input asp-for="CustomerName" class="form-control border-2" />
+                            </div>
+                            <span asp-validation-for="CustomerName" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Contact Email Address -->
+                        <div class="mb-3">
+                            <label asp-for="CustomerEmail" class="form-label fw-bold text-secondary small"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-envelope-at"></i></span>
+                                <input asp-for="CustomerEmail" type="email" class="form-control border-2" />
+                            </div>
+                            <span asp-validation-for="CustomerEmail" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Phone Mobile Contact Line -->
+                        <div class="mb-4">
+                            <label asp-for="CustomerPhone" class="form-label fw-bold text-secondary small"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                                <input asp-for="CustomerPhone" type="tel" class="form-control border-2" />
+                            </div>
+                            <span asp-validation-for="CustomerPhone" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- System Execution Console -->
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a asp-action="Index" class="btn btn-light w-100 border">Cancel Changes</a>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" class="btn btn-primary w-100 shadow-sm fw-bold">
+                                    <i class="bi bi-save-fill"></i> Save Updates
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

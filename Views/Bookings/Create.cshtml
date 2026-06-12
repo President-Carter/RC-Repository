@@ -1,0 +1,108 @@
+@model EventEaseTest.Models.Booking
+
+@{
+    ViewData["Title"] = "New Booking Reservation";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Context Back Navigation Anchor -->
+            <div class="mb-3">
+                <a asp-action="Index" class="btn btn-link text-decoration-none p-0 text-secondary">
+                    <i class="bi bi-arrow-left"></i> Return to Booking Dashboard
+                </a>
+            </div>
+
+            <!-- Central Form Structural Shell -->
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white py-3">
+                    <h4 class="mb-0 text-center"><i class="bi bi-journal-plus"></i> Manual Booking Entry System</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <p class="text-muted text-center mb-4 small">
+                        Use this specialized management dashboard to record call-in, walk-in, or emailed space inquiries.
+                    </p>
+
+                    <form asp-action="Create" method="post">
+                        <!-- Global Validation Alert Box Summary -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm border-0 d-none" id="validationSummaryBox"></div>
+                        @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty] != null)
+                        {
+                            <div class="alert alert-danger shadow-sm border-0">
+                                <i class="bi bi-exclamation-octagon-fill"></i> @Html.ValidationSummary(true)
+                            </div>
+                        }
+
+                        <!-- Dropdown 1: Customer Profile Linkage -->
+                        <div class="mb-4">
+                            <label asp-for="CustomerId" class="form-label fw-bold text-dark">
+                                <i class="bi bi-person-bounding-box text-success"></i> Customer Record Profile
+                            </label>
+                            <select asp-for="CustomerId" class="form-select border-2" asp-items="@((SelectList)ViewData["CustomerId"]!)">
+                                <option value="">-- Choose verified client from database --</option>
+                            </select>
+                            <span asp-validation-for="CustomerId" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Dropdown 2: Venue Allocation Space -->
+                        <div class="mb-4">
+                            <label asp-for="VenueId" class="form-label fw-bold text-dark">
+                                <i class="bi bi-building text-success"></i> Allocated Venue Block
+                            </label>
+                            <select asp-for="VenueId" class="form-select border-2" asp-items="@((SelectList)ViewData["VenueId"]!)">
+                                <option value="">-- Choose operational space asset --</option>
+                            </select>
+                            <span asp-validation-for="VenueId" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Dropdown 3: Scheduled Event Linkage -->
+                        <div class="mb-4">
+                            <label asp-for="EventId" class="form-label fw-bold text-dark">
+                                <i class="bi bi-ticket-perforated text-success"></i> Associated Event File
+                            </label>
+                            <select asp-for="EventId" class="form-select border-2" asp-items="@((SelectList)ViewData["EventId"]!)">
+                                <option value="">-- Choose existing event profile --</option>
+                            </select>
+                            <span asp-validation-for="EventId" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Date Field: Timeline Setting -->
+                        <div class="mb-4">
+                            <label asp-for="BookingDate" class="form-label fw-bold text-dark">
+                                <i class="bi bi-calendar-check text-success"></i> Proposed Schedule Reservation Date
+                            </label>
+                            <input asp-for="BookingDate" type="date" class="form-control border-2" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="BookingDate" class="text-danger small fw-semibold"></span>
+                        </div>
+
+                        <!-- Submission Action Panel -->
+                        <div class="row pt-2">
+                            <div class="col-6">
+                                <a asp-action="Index" class="btn btn-outline-secondary w-100 py-2">
+                                    Cancel
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" class="btn btn-success w-100 py-2 font-weight-bold shadow-sm">
+                                    <i class="bi bi-check-circle"></i> Commit Booking
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Dynamic client-side field validation routines to stop empty forms from submitting -->
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
