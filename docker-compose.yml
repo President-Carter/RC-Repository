@@ -1,0 +1,54 @@
+
+services:
+  # CONTAINER 1: Isolated Local Database Engine Instance
+  sql-server-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-server-db
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=TechMovePassword2026!
+    ports:
+      - "1433:1433"
+    networks:
+      - glms-network
+
+  # CONTAINER 2: Decoupled Service Web API Backend
+  glms-backend-api:
+    image: glms-backend-api
+    container_name: glms-backend-api
+    build:
+      context: .
+      dockerfile: GlobalLogisticsManagementSystem.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Overrides appsettings to route API traffic internally to Container 1 (sql-server-db)
+      - ConnectionStrings__AzureSqlLogisticsConnection=Server=sql-server-db;Database=GlmsDb;User Id=sa;Password=TechMoveSecurePass2026!;TrustServerCertificate=True;MultipleActiveResultSets=True;
+    ports:
+      - "7115:8080"
+    depends_on:
+      - sql-server-db
+    networks:
+      - glms-network
+
+  # CONTAINER 3: Decentralised MVC User Presentation Frontend
+  glms-frontend-web:
+    image: glms-frontend-web
+    container_name: glms-frontend-web
+    build:
+      context: .
+      dockerfile: GlobalLogisticsManagementSystem/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Overrides appsettings to route frontend HTTP client requests via internal Docker DNS to Container 2
+      - ApiSettings__BaseUrl=http://glms-backend-api:8080/api/
+    ports:
+      - "7179:8080"
+    depends_on:
+      - glms-backend-api
+    networks:
+      - glms-network
+
+# Virtual Isolated Networking Bridge Matrix
+networks:
+  glms-network:
+    driver: bridge

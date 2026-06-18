@@ -1,0 +1,184 @@
+﻿@model IEnumerable<GlobalLogisticsManagementSystem.Models.Contract>
+@using GlobalLogisticsManagementSystem.Models
+
+@{
+    ViewData["Title"] = "Contract Operations Hub";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Contract Operations Hub</h2>
+    <p class="text-muted">Enterprise Freight Agreements and Integrated Service Execution Tracking Matrices.</p>
+    <hr />
+
+    <!-- LINQ Search & Filter Form Control Bar -->
+    <form asp-action="Index" method="get" class="row g-3 p-3 bg-light border rounded mb-4 shadow-sm">
+        <div class="col-md-3">
+            <label class="form-label font-weight-bold fw-semibold">Start Boundary Date</label>
+            <input type="date" name="startDate" value="@ViewData["CurrentStartDate"]" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label font-weight-bold fw-semibold">End Boundary Date</label>
+            <input type="date" name="endDate" value="@ViewData["CurrentEndDate"]" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label font-weight-bold fw-semibold">Agreement Lifecycle State</label>
+            <select name="status" class="form-select">
+                <option value="">-- All States --</option>
+                @foreach (var val in Enum.GetValues(typeof(ContractStatus)))
+                {
+                    @if (ViewData["CurrentStatus"] != null && (ContractStatus?)ViewData["CurrentStatus"] == (ContractStatus)val)
+                    {
+                        <option value="@val" selected="selected">@val</option>
+                    }
+                    else
+                    {
+                        <option value="@val">@val</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100 shadow-sm fw-semibold">Apply Filters</button>
+        </div>
+    </form>
+
+    <!-- Error Alert Container to display Compliance Violations -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <strong>Workflow Guard Alert:</strong> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <p><a asp-action="Create" class="btn btn-success px-4 shadow-sm fw-semibold">Record New Client Contract</a></p>
+
+    <div class="table-responsive shadow-sm rounded border">
+        <table class="table table-bordered align-middle mb-0 bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width: 8%;">Contract ID</th>
+                    <th style="width: 20%;">Client Enterprise Name</th>
+                    <th style="width: 12%;">Start Date</th>
+                    <th style="width: 12%;">End Date</th>
+                    <th style="width: 18%;">SLA Service Level</th>
+                    <th style="width: 12%;">State Status</th>
+                    <th style="width: 18%;">Actions Matrix</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="table-light fw-semibold">
+                        <td class="fw-bold text-center">@item.ContractId</td>
+                        <td>@(item.Client?.Name ?? "Unassigned Client")</td>
+                        <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.ServiceLevel</td>
+                        <td class="text-center">
+                            @if (item.Status == ContractStatus.Active)
+                            {
+                                <span class="badge bg-success px-3 py-2 uppercase shadow-sm">Active</span>
+                            }
+                            else if (item.Status == ContractStatus.Expired)
+                            {
+                                <span class="badge bg-danger px-3 py-2 uppercase shadow-sm">Expired</span>
+                            }
+                            else if (item.Status == ContractStatus.OnHold)
+                            {
+                                <span class="badge px-3 py-2 uppercase shadow-sm" style="background-color: #6f42c1; color: white;">On Hold</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark px-3 py-2 uppercase shadow-sm">Draft</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-grid gap-2">
+                                <!-- Download Link Asset -->
+                                <a asp-action="DownloadFile" asp-route-path="@item.SignedAgreementFilePath" class="btn btn-sm btn-outline-info text-start py-1">⬇️ Download PDF</a>
+
+                                <!-- Condition 1: If Active, allow users to create Service Requests instantly -->
+                                @if (item.Status == ContractStatus.Active)
+                                {
+                                    <a asp-controller="ServiceRequests" asp-action="Create" asp-route-contractId="@item.ContractId" class="btn btn-sm btn-primary text-start py-1 fw-bold">➕ Raise Request</a>
+                                }
+
+                                <!-- Interactive Workflow State Transition Dropdown Block -->
+                                <div class="bg-light p-2 rounded border border-secondary-subtle">
+                                    <small class="text-muted d-block mb-1 fw-semibold text-uppercase" style="font-size: 0.72rem;">Change Status State:</small>
+                                    <form asp-action="UpdateStatus" asp-route-id="@item.ContractId" method="post" class="m-0 p-0 d-flex gap-1">
+                                        @Html.AntiForgeryToken()
+                                        <select name="newStatus" class="form-select form-select-sm py-0" style="font-size: 0.8rem; height: 31px;">
+                                            @foreach (ContractStatus statusOption in Enum.GetValues(typeof(ContractStatus)))
+                                            {
+                                                if (item.Status == statusOption)
+                                                {
+                                                    <option value="@statusOption" selected="selected">@statusOption</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@statusOption">@statusOption</option>
+                                                }
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-dark px-2 fw-semibold" style="font-size: 0.75rem; height: 31px;" onclick="return confirm('Confirm updating Contract #@item.ContractId lifecycle state?');">
+                                            Apply
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Inline Data Operations Row for Editing and Deletion -->
+                                <div class="d-flex gap-1 mt-1">
+                                    <a asp-action="Edit" asp-route-id="@item.ContractId" class="btn btn-sm btn-outline-warning text-dark flex-grow-1 py-1" style="font-size: 0.75rem;">✏️ Edit</a>
+
+                                    <form asp-action="Delete" asp-route-id="@item.ContractId" method="post" class="m-0 p-0 flex-grow-1">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger w-100 py-1" style="font-size: 0.75rem;" onclick="return confirm('⚠️ Critical Security Confirmation:\n\nAre you entirely certain you want to permanently delete Contract #@item.ContractId?\n\nThis structural data operation will permanently purge all linked service logs from Azure databases.');">
+                                            🗑️ Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Inline Service Request Details Section -->
+                    if (item.ServiceRequests != null && item.ServiceRequests.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="p-0 border-0">
+                                <div class="bg-light p-3 border-start border-primary border-4 ms-3 my-2 rounded shadow-inner">
+                                    <h6 class="text-secondary fw-bold mb-2 small text-uppercase tracking-wider">Linked Logistical Service Deployments:</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover table-bordered bg-white mb-0 small">
+                                            <thead class="table-secondary">
+                                                <tr>
+                                                    <th>Service Request Scope Description</th>
+                                                    <th style="width: 20%;" class="text-end">Cost (USD)</th>
+                                                    <th style="width: 20%;" class="text-end">Reporting Valuation (ZAR)</th>
+                                                    <th style="width: 15%;" class="text-center">Execution Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var req in item.ServiceRequests)
+                                                {
+                                                    <tr>
+                                                        <td class="text-muted text-wrap">@req.Description</td>
+                                                        <td class="text-end font-monospace">$@((req.CostInUsd).ToString("N2"))</td>
+                                                        <td class="text-end font-monospace fw-bold text-success">R@((req.CostInZar).ToString("N2"))</td>
+                                                        <td class="text-center"><span class="badge bg-info text-dark">@req.Status</span></td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "GlobalLogisticsManagementSystem.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "..\\GlobalLogisticsManagementSystem.API\\GlobalLogisticsManagementSystem.API.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

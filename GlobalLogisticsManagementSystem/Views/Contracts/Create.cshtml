@@ -1,0 +1,73 @@
+﻿@model GlobalLogisticsManagementSystem.Models.Contract
+
+@{
+    ViewData["Title"] = "Register Client Agreement";
+}
+
+<div class="container mt-4" style="max-width: 700px;">
+    <h2>Register New Client Agreement</h2>
+    <p class="text-muted">Fill out the legal parameters and upload a signed agreement document.</p>
+    <hr />
+
+    <!-- Display Validation Errors from Backend Safeguard Checks -->
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>System Validation Notice:</strong> Please correct the filing constraints noted below.
+            <div asp-validation-summary="All" class="mt-2 text-danger small"></div>
+        </div>
+    }
+
+    <div class="card p-4 shadow-sm bg-white border">
+        <!-- enctype="multipart/form-data" is mandatory for processing physical document streams -->
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <h5 class="mb-3 text-primary">Client & Scope Information</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-12">
+                    <label class="form-label font-weight-bold">Client Enterprise Name</label>
+                    <input type="text" name="contractClient.Name" class="form-control" placeholder="e.g. Acme Corp" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label font-weight-bold">Contact Profile Metadata</label>
+                    <input type="text" name="contractClient.ContactDetails" class="form-control" placeholder="e.g. info@acme.com" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label font-weight-bold">Operational Global Region</label>
+                    <input type="text" name="contractClient.Region" class="form-control" placeholder="e.g. EMEA / North America" required />
+                </div>
+            </div>
+
+            <h5 class="mb-3 text-primary">Agreement Framework Bounds</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label font-weight-bold">Start Term Date</label>
+                    <input type="date" name="startDate" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label font-weight-bold">End Term Date</label>
+                    <input type="date" name="endDate" class="form-control" required />
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label font-weight-bold">SLA Classification Tier</label>
+                    <input type="text" name="serviceLevel" class="form-control" placeholder="e.g. Gold Tier Tier-1 Premium Support" required />
+                </div>
+            </div>
+
+            <h5 class="mb-3 text-danger">Security Attestation Document</h5>
+            <div class="mb-4">
+                <label class="form-label font-weight-bold">Upload Executed Contract Copy</label>
+                <!-- accept=".pdf" adds a helpful first line of defense inside the browser file explorer -->
+                <input type="file" name="signedAgreement" class="form-control" accept=".pdf" required />
+                <div class="form-text text-muted small mt-1">
+                    🔒 Security Notice: The platform runs file signature validation. Executable binaries (.exe, .bat, .com) or non-PDF structures will be rejected.
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                <a asp-action="Index" class="btn btn-secondary">Return to Hub</a>
+                <button type="submit" class="btn btn-primary px-4">Save Agreement</button>
+            </div>
+        </form>
+    </div>
+</div>
